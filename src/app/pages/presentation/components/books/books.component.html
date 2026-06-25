@@ -1,0 +1,78 @@
+<div class="books-search">
+  <div class="books-search__dashboard">
+
+    <section class="books-search__section search-block">
+      <h2 class="search-block__title">Вариант 1: Передача текста (Императивно)</h2>
+      <p class="search-block__description">Метод вызывается вручную при клике на кнопку.</p>
+      <div class="search-block__form">
+        <input
+          type="text"
+          [formControl]="manualControl"
+          class="search-block__input"
+          placeholder="Введите название..." />
+        <button
+          type="button"
+          (click)="onManualSearch()"
+          class="search-block__button">
+          Искать
+        </button>
+      </div>
+    </section>
+
+    <section class="books-search__section search-block">
+      <h2 class="search-block__title">Вариант 2: Передача Сигнала</h2>
+      <p class="search-block__description">rxMethod сам следит за переданным ему Angular Signal.</p>
+      <div class="search-block__form">
+        <input
+          type="text"
+          [formControl]="signalControl"
+          (input)="onSignalSearchUpdate()"
+          class="search-block__input"
+          placeholder="Следит за сигналом..." />
+      </div>
+      <div class="search-block__meta">
+        Текущее значение сигнала: <code class="search-block__code">"{{ searchSignal() }}"</code>
+      </div>
+    </section>
+
+    <section class="books-search__section search-block">
+      <h2 class="search-block__title">Вариант 3: Передача Observable</h2>
+      <p class="search-block__description">Поток valueChanges формы передан напрямую в rxMethod.</p>
+      <div class="search-block__form">
+        <input
+          type="text"
+          [formControl]="streamControl"
+          class="search-block__input"
+          placeholder="Поиск на каждый ввод..." />
+      </div>
+    </section>
+
+  </div>
+
+  <main class="books-search__results results-block">
+    <div class="results-block__header">
+      <h3 class="results-block__title">Результаты поиска</h3>
+      @if (booksStore.isLoading()) {
+        <span class="results-block__loader">Загрузка...</span>
+      }
+    </div>
+
+    <div class="results-block__meta">
+      Активный поисковый запрос в сторе:
+      <code class="results-block__code">"{{ booksStore.query() }}"</code>
+    </div>
+
+    @if (booksStore.results().length > 0) {
+      <ul class="results-block__list">
+        @for (book of booksStore.results(); track book.id) {
+          <li class="results-block__item book-card">
+            <span class="book-card__title">{{ book.title }}</span>
+            <span class="book-card__author">{{ book.author }}</span>
+          </li>
+        }
+      </ul>
+    } @else {
+      <div class="results-block__empty">Книги не найдены</div>
+    }
+  </main>
+</div>

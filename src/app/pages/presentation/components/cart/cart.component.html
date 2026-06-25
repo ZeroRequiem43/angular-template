@@ -1,0 +1,69 @@
+<div class="cart">
+  <h1 class="cart__title">Управление сущностями: Именованная коллекция Cart</h1>
+
+  <div class="cart__actions actions-panel">
+    <button
+      type="button"
+      (click)="onApplyDiscount()"
+      class="actions-panel__button actions-panel__button--discount">
+      Применить сезонную скидку 10%
+    </button>
+    <button
+      type="button"
+      (click)="onClearUnavailable()"
+      class="actions-panel__button actions-panel__button--clear">
+      Удалить отсутствующие товары
+    </button>
+
+    <button type="button" (click)="onMarkUnavailable()" class="actions-panel__button actions-panel__button--mark">
+      Маркировать отсутствующие
+    </button>
+  </div>
+
+  <div class="cart__content">
+
+    <main class="cart__items cart-list">
+      <h2 class="cart-list__title">Товары в корзине (cartEntities)</h2>
+
+      @if (cartStore.cartList().length > 0) {
+        <ul class="cart-list__container">
+          @for (item of cartStore.cartList(); track item.key) {
+            <li class="cart-list__item item-card" [class.item-card--out-of-stock]="!item.inStock">
+              <div class="item-card__info">
+                <span class="item-card__title">{{ item.title }}</span>
+                <span class="item-card__meta">Key / ID: {{ item.key }}</span>
+              </div>
+
+              <div class="item-card__controls">
+                <span class="item-card__price">{{ item.price }} ₽</span>
+                <input
+                  type="number"
+                  [value]="item.quantity"
+                  (input)="onQuantityChange($event, item.key)"
+                  class="item-card__quantity-input"
+                  min="0" />
+              </div>
+            </li>
+          }
+        </ul>
+      } @else {
+        <div class="cart-list__empty">Корзина пуста</div>
+      }
+    </main>
+
+    <aside class="cart__sidebar debug-panel">
+      <h2 class="debug-panel__title">Нормализованный Стейт</h2>
+
+      <div class="debug-panel__section">
+        <h3 class="debug-panel__section-title">Массив ключей (cartIds):</h3>
+        <pre class="debug-panel__json">{{ cartStore.cartIds() | json }}</pre>
+      </div>
+
+      <div class="debug-panel__section">
+        <h3 class="debug-panel__section-title">Карта объектов (cartEntityMap):</h3>
+        <pre class="debug-panel__json">{{ cartStore.cartEntityMap() | json }}</pre>
+      </div>
+    </aside>
+
+  </div>
+</div>

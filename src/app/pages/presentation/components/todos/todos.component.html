@@ -1,0 +1,39 @@
+<div>Count: {{ countStore.count() }}</div>
+
+<div class="todo__input">
+  <input type="text" placeholder="New todo title..." [formControl]="todoControl" />
+  <button mat-button [matButton]="'elevated'" (click)="createTodo()">Create</button>
+
+  <button mat-button [matButton]="'elevated'" (click)="todoStore.loadTodos()">Get todos</button>
+  <button mat-button [matButton]="'elevated'" (click)="todoStore.loadTodosWithError()">Get error</button>
+</div>
+
+<div class="todo__list">
+
+  @if (todoStore.isLoading()) {
+    <div class="todo__loading">Загрузка списка задач...</div>
+  }
+
+  @else if (todoStore.error()) {
+    <div class="todo__error">
+      <p>Произошла ошибка: {{ todoStore.error() }}</p>
+    </div>
+  }
+
+  @else {
+    @if (todoStore.todos().length) {
+      <div class="todo__count">Количество невыполненных TODO: {{ todoStore.activeCount() }}</div>
+      <div>Последняя выполненная TODO: {{ todoStore.lastCompletedTodo()?.todo }}</div>
+
+      @for (todo of todoStore.todos(); track todo.id) {
+        <div class="todo__item">
+          <span>{{ todo.todo }}</span>
+          <mat-checkbox [checked]="todo.completed" (change)="todoStore.toggleTodo(todo.id)" />
+        </div>
+      }
+    } @else {
+      <div class="todo__empty">Нет TODO, но ты всегда можешь создать его ;)</div>
+    }
+  }
+
+</div>

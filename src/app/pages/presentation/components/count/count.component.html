@@ -1,0 +1,30 @@
+<div>Count: {{ countStore.count() }}</div>
+<div>
+  <label for="default-select">
+    Начальное значение:
+  </label>
+  <select
+    id="default-select"
+    class="count__select"
+    [value]="countStore.value()"
+    (change)="changeValue($event)">
+    <option value="10">10</option>
+    <option value="50">50</option>
+    <option value="100">100</option>
+  </select>
+
+  <div class="count__counter">
+    <span>
+      Текущее значение: <strong>{{ countStore.current() }}</strong>
+    </span>
+
+    <button mat-button [matButton]="'elevated'"
+            (click)="countStore.incrementCurrent()">
+      +1
+    </button>
+  </div>
+
+
+</div>
+
+

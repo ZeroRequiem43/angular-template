@@ -6,7 +6,7 @@ export const routes: Routes = [
   {
     path: '',
     component: WrapperComponent,
-    canActivate: [authGuard],
+    // canActivate: [authGuard],
     children: [
       {
         path: 'orders',
@@ -17,6 +17,10 @@ export const routes: Routes = [
         path: 'users',
         loadChildren: () =>
           import('@pages/users/users.module').then((m) => m.UsersModule),
+      },
+      {
+        path: 'presentation',
+        loadChildren: () => import('@pages/presentation/presentation.module').then((m) => m.PresentationModule),
       },
       {
         path: '',

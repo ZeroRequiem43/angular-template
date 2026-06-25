@@ -1,0 +1,33 @@
+:host {
+  display: block;
+  padding: 16px;
+}
+
+.todo {
+  &__input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 24px;
+  }
+
+  &__count {
+    margin-bottom: 24px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    > span {
+      flex: 1;
+      max-width: 350px;
+    }
+
+    > mat-checkbox {
+      flex-shrink: 0;
+    }
+  }
+}

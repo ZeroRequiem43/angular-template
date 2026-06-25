@@ -1,0 +1,17 @@
+:host {
+  display: block;
+  padding: 16px;
+}
+
+
+.count {
+  &__select {
+    margin-bottom: 24px;
+  }
+
+  &__counter {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+}

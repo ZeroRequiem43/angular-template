@@ -11,7 +11,8 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
         <a routerLink="/orders" routerLinkActive="active">
           Дашборд заказов
         </a>
-        <a routerLink="/users" routerLinkActive="active"> Пользователи </a>
+        <a routerLink="/users" routerLinkActive="active">Пользователи</a>
+        <a routerLink="/presentation" routerLinkActive="active">Презентация</a>
       </nav>
     </header>
 
